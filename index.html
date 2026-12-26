@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Cotización OPRIWEB | NAVYO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Cpath d='M17 52V15l17 23L50 13' fill='none' stroke='%23f2f2f2' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f2f2f2;--mut:#bdbdbd;--dim:#8a8a8a;--line:#262626;--line2:#3a3a3a;--disp:"Big Shoulders Display",Impact,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:#000;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 7%;transition:background .4s,padding .4s}
+.nav.solid{background:#000000e6;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:12px;font:900 26px/1 var(--disp);letter-spacing:.08em;text-decoration:none;color:inherit}.logo svg{width:34px;height:34px;display:block}
+.nav .lbl{color:var(--mut)}
+
+.hero{min-height:88vh;min-height:88svh;display:flex;flex-direction:column;justify-content:flex-end;padding:130px 7% 64px;border-bottom:1px solid var(--line)}
+h1,h2,h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:.01em;margin:0}
+h1{font-size:clamp(54px,9vw,140px);line-height:.9}
+h1 span{display:block;overflow:hidden}
+h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:up 1s var(--ease) forwards;animation-delay:calc(.1s + var(--i)*.09s)}
+@keyframes up{to{transform:none}}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;flex-wrap:wrap;margin-top:40px;opacity:0;animation:fade .8s .55s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero p{margin:0;max-width:520px;color:#e6e6e6;font-size:clamp(15px,1.15vw,17px)}
+.deal{display:grid;grid-template-columns:repeat(3,auto);border-top:1px solid var(--line)}
+.deal div{padding:16px 28px 0 0}
+.deal div+div{padding-left:28px;border-left:1px solid var(--line)}
+.deal b,.deal s{display:block;font:800 clamp(28px,2.6vw,38px)/1 var(--disp);margin-top:8px}
+.deal s{color:var(--dim);text-decoration-thickness:2px}
+
+.light{--ink:#0a0a0a;--mut:#3d3d3d;--dim:#707070;--line:#e3e3e3;--line2:#c9c9c9;--t0:#8f8f8f;--t1:#0a0a0a;--p0:#7a7a7a;--p1:#333;background:#fff;color:var(--ink);color-scheme:light}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:0 64px;padding:0 7% 110px;align-items:start}
+.blk{padding:72px 0 0}
+.blk-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:22px}
+h2{font-size:clamp(34px,3.8vw,52px);line-height:.98}
+
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:1px solid var(--line)}
+.mods.one{grid-template-columns:1fr}
+.mod{position:relative;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:30px 0 28px;display:grid;grid-template-columns:34px 1fr auto;gap:0 14px;align-items:start}
+.mod::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.mod.on::before{transform:none}
+.mod.lock{cursor:default}
+.num{font:800 18px/1.3 var(--disp);color:var(--t0);transition:color .4s}
+.mod h3{font-size:clamp(24px,2.2vw,30px);line-height:1.05;color:var(--t0);transition:color .4s}
+.mod.on .num{color:var(--t1)}
+.mod.on h3,.mod:hover h3{color:var(--t1)}
+.mod p{grid-column:2/4;margin:12px 0 0;color:var(--p0);font-size:15px;max-width:480px;transition:color .4s}
+.mod.on p{color:var(--p1)}
+.tog{width:40px;height:22px;border:1px solid var(--line2);position:relative;margin-top:4px;transition:background .4s,border-color .4s}
+.tog::after{content:"";position:absolute;top:4px;left:4px;width:12px;height:12px;background:var(--line2);transition:transform .5s var(--ease),background .4s}
+.mod.on .tog{background:var(--ink);border-color:var(--ink)}
+.mod.on .tog::after{transform:translateX(18px);background:#fff}
+.ft{grid-column:2/4;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:20px}
+.meta{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);line-height:1.9;white-space:nowrap}
+.meta i{font-style:normal;display:flex;align-items:center;gap:8px}
+.meta i::before{content:"";width:6px;height:6px;background:var(--mut)}
+.meta i.dev::before{background:none;box-shadow:inset 0 0 0 1px var(--mut)}
+.pr{text-align:right;white-space:nowrap;margin-left:auto}
+.pr .was{display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:13px;color:var(--dim);max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .4s}
+.pr b{font:800 30px/1 var(--disp)}
+.pr small{font-size:12px;color:var(--dim);margin-left:4px}
+.pr em{font-style:normal;display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;background:var(--ink);color:#fff;padding:2px 6px;animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.combo .mod.on .pr .was{max-height:26px;opacity:1;margin-bottom:4px}
+
+.band{background:#000;padding:90px 7% 20px}.band .blk{padding:0}
+.incl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px;border-top:1px solid var(--line)}
+.incl div{display:grid;grid-template-columns:34px 1fr;gap:0 14px;padding:22px 0;border-bottom:1px solid var(--line);color:#c9c9c9;font-size:15px}
+.incl b{display:block;font:800 22px/1.1 var(--disp);text-transform:uppercase;color:#fff;margin-bottom:6px}
+.incl .num{font-size:16px;color:#666}
+
+.sum{--ink:#f2f2f2;--mut:#bdbdbd;--dim:#8a8a8a;--line:#262626;--line2:#3a3a3a;position:sticky;top:96px;margin-top:72px;background:#0a0a0a;color:#f2f2f2;padding:28px;color-scheme:dark}
+.sum-h{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.sum-h h2{font-size:30px}
+.lines{display:grid;gap:10px;padding:18px 0;font-size:14px;min-height:30px}
+.ln{display:grid;grid-template-columns:26px 1fr auto;gap:8px;animation:pop .45s var(--ease)}
+.ln .n{font:800 15px/1.4 var(--disp);color:#666}
+.ln small{display:block;color:var(--dim);font-size:12px}
+.ln .v{white-space:nowrap}
+.rw{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;color:var(--mut)}
+.rw.first-rw{border-top:1px solid var(--line);padding-top:16px}
+.rw.disc{color:#fff;font-weight:600}
+.tot{margin-top:16px}
+.tot strong{display:block;font:900 clamp(56px,5vw,72px)/.95 var(--disp);margin-top:8px}
+.tot em{display:block;font-style:normal;margin-top:8px;font-size:13px;color:var(--dim)}
+.box{margin-top:18px;padding:16px 18px;border:1px solid var(--line);font-size:13.5px;line-height:1.55;color:var(--mut);transition:background .5s,color .5s,border-color .5s}
+.box b{color:#fff;font-weight:600}
+.box.hot{background:#fff;border-color:#fff;color:#333}
+.box.hot b{color:#000}
+.steps{display:flex;gap:4px;margin-top:12px}
+.steps i{flex:1;height:2px;background:var(--line2);transition:background .5s}
+.steps i.f{background:#fff}
+.box.hot .steps i{background:#000}
+.b{display:flex;justify-content:center;align-items:center;width:100%;height:52px;margin-top:12px;border:2px solid #fff;background:#fff;color:#000;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .25s,color .25s}
+.b:hover{background:transparent;color:#fff}
+.b.ghost{background:transparent;color:#fff}
+.b.ghost:hover{background:#fff;color:#000}
+.btns{margin-top:6px}
+
+footer{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:70px;padding:30px 24px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9a9a9a;border-top:1px solid #1a1a1a}
+
+.mbar{display:none}
+@media (max-width:1080px){
+  .wrap{grid-template-columns:1fr}.sum{position:static}
+  .incl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#000000f2;border-top:1px solid #ffffff2e;padding:12px 22px;justify-content:space-between;align-items:center;gap:12px}
+  .mbar strong{display:block;font:900 32px/1 var(--disp);margin-top:4px}
+  .mbar a{border:2px solid #fff;background:#fff;color:#000;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:12px 14px}
+  body{padding-bottom:76px}}
+@media (max-width:760px){
+  .band{padding:64px 22px 10px}
+  .nav{padding:16px 22px}.nav .lbl{display:none}
+  .hero{padding:110px 22px 48px;min-height:80svh}.wrap{padding:0 22px 70px}
+  .mods,.incl{grid-template-columns:1fr}
+  .deal{grid-template-columns:1fr 1fr}.deal div:last-child{grid-column:1/3;border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:16px}
+  .sum{padding:22px}.blk{padding-top:56px}}
+@media print{.nav,.mbar,.btns{display:none!important}.hero{min-height:0;padding-top:40px}.sum{position:static}.mod{break-inside:avoid}h1 span i,.hero .row{animation:none;transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}h1 span i{transform:none}.hero .row{opacity:1}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#f2f2f2"/><path d="M17 52V15l17 23L50 13" fill="none" stroke="#0a0a0a" stroke-width="8"/></svg>NAVYO</span>
+  <span class="lbl">Cotización NVO-COT-001-2027 · OPRI S.A.S.</span>
+</header>
+
+<section class="hero">
+  <h1><span><i style="--i:0">Arme su plan.</i></span><span><i style="--i:1">El precio</i></span><span><i style="--i:2">se ve al instante.</i></span></h1>
+  <div class="row">
+    <p>Active los módulos que usa su operación en OPRIWEB. El descuento ya está aplicado y cada valor está a la vista: no hay letra pequeña ni precios por negociar.</p>
+    <div class="deal">
+      <div><span class="lbl">Por separado</span><s id="dSep"></s></div>
+      <div><span class="lbl">Combo completo</span><b id="dCombo"></b></div>
+      <div><span class="lbl">Ahorra al mes</span><b id="dSave"></b></div>
+    </div>
+  </div>
+</section>
+
+<div class="light"><div class="wrap">
+  <main>
+    <section class="blk"><div class="blk-h"><h2>Módulos fijos</h2><span class="lbl">Valor mensual</span></div><div class="mods" id="mods"></div></section>
+    <section class="blk"><div class="blk-h"><h2>Módulo temporal</h2><span class="lbl">Solo meses con operación</span></div><div class="mods one" id="temp"></div></section>
+    <section class="blk"><div class="blk-h"><h2>Opcional</h2><span class="lbl">Se activa cuando quiera</span></div><div class="mods one" id="opt"></div></section>
+  </main>
+
+  <aside class="sum" id="resumen" aria-live="polite">
+    <div class="sum-h"><h2>Su plan</h2><span class="lbl" id="count"></span></div>
+    <div class="lines" id="lines"></div>
+    <div class="rw first-rw"><span>Subtotal</span><span id="sub"></span></div>
+    <div class="rw disc" id="discRow" hidden><span>Descuento combo completo</span><span id="disc"></span></div>
+    <div class="tot"><span class="lbl">Valor mensual</span><strong id="total">$0</strong><em id="year"></em></div>
+    <div class="box" id="nudge"><span id="nudgeTxt"></span><div class="steps" id="steps"></div></div>
+    <div class="box" id="first"></div>
+    <div class="btns">
+      <button class="b" id="all">Activar combo completo</button>
+      <button class="b ghost" onclick="print()">Descargar en PDF</button>
+    </div>
+  </aside>
+</div></div>
+
+<section class="band"><section class="blk"><div class="blk-h"><h2>Incluido siempre</h2><span class="lbl">Sin costo adicional</span></div>
+  <div class="incl">
+    <div><span class="num">1</span><span><b>Soporte técnico</b>Fallas resueltas en máximo 24 horas.</span></div>
+    <div><span class="num">2</span><span><b>Inteligencia artificial</b>Hasta 1.500 análisis de documentos al mes.</span></div>
+    <div><span class="num">3</span><span><b>Servidores y respaldos</b>Copias de seguridad y la plataforma siempre disponible.</span></div>
+    <div><span class="num">4</span><span><b>Actualizaciones</b>Mejoras continuas sin cobro extra.</span></div>
+    <div><span class="num">5</span><span><b>Usuarios ilimitados</b>Para todo el personal de OPRI.</span></div>
+    <div><span class="num">6</span><span><b>Sus datos son suyos</b>Exportables en Excel y PDF cuando quiera.</span></div>
+  </div>
+</section></section>
+
+<div class="mbar"><div><span class="lbl" id="mlabel">Valor mensual</span><strong id="mtotal">$0</strong></div><a href="#resumen">Ver plan</a></div>
+<footer><span style="display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#f2f2f2"/><path d="M17 52V15l17 23L50 13" fill="none" stroke="#0a0a0a" stroke-width="8"/></svg>NAVYO</span><span>Buenaventura, Colombia</span><span>Valores mensuales en pesos colombianos</span><span>Válida por 30 días</span></footer>
+
+<script>
+const M=[
+ {id:'base',n:'Plataforma base',p:1000000,lock:true,st:'ok',f:'Obligatoria',d:'Usuarios y roles, trabajadores, clientes, tablero, notificaciones e historial de todo el sistema.'},
+ {id:'cont',n:'Contenedores y carga suelta',p:3000000,st:'ok',f:'El más usado',d:'Inspección con registro fotográfico ordenado, lectura de BL, factura y lista de empaque con IA, y acta en Excel automática.'},
+ {id:'desp',n:'Despacho Colombina',p:700000,st:'dev',f:'15 a 30+ al mes',d:'Placas, conductor y contenedor vacío, avance del cargue, tarja y sellos finales. Registro listo para descargar.'},
+ {id:'ponal',n:'Ponal Colombina',p:700000,st:'dev',f:'Muy frecuente',d:'Registro fotográfico de cada operación Ponal por etapas, sin límite de fotos, con informe para la oficina.'},
+ {id:'portal',n:'Portal de clientes',p:400000,st:'dev',f:'Uso diario',d:'Cada cliente consulta el estado de sus inspecciones y descarga su acta y registro. Menos llamadas a la oficina.'},
+ {id:'dian',n:'DIAN',p:300000,st:'ok',f:'Varias al mes',d:'Funcionarios, zona y horarios, fotos de inicio, inspección y cierre, con informe en Word y PDF.'},
+ {id:'prot',n:'Descargue de protela',p:200000,st:'dev',f:'Ocasional',d:'Control del descargue en terminal con registro fotográfico por etapa e informe.'},
+ {id:'rec',n:'Recursos operativos',p:200000,st:'ok',f:'Uso interno',d:'Entregas de dotación por trabajador, chalecos numerados y precintos con número y foto.'}
+]
+const SANY={id:'sany',n:'SANY',pc:1300000,ps:1500000,st:'ok',f:'Temporal',d:'Inspección por pedido y paquetes, tabla documental leída con IA y acta con comparación de cantidades.'}
+const OPT={id:'ia',n:'Inteligencia (asistente)',p:250000,st:'ok',f:'Opcional',d:'Asistente para consultas del día a día, resúmenes y análisis de la operación.'}
+const SEP=M.reduce((a,m)=>a+m.p,0),COMBO=5850000,SAVE=SEP-COMBO,PCT=Math.round(SAVE/SEP*100),R=COMBO/SEP,SANYD=SANY.ps-SANY.pc
+const sel=new Set(['base']),$=id=>document.getElementById(id)
+const fmt=v=>'$'+(Math.round(v/1000)*1000).toLocaleString('es-CO')
+const pad=i=>String(i).padStart(2,'0')
+const q=id=>document.querySelector(`[data-id="${id}"] [data-pr]`)
+let k=0
+function card(m,host){const i=++k,b=document.createElement('button');b.type='button';b.className='mod'+(m.lock?' lock':'');b.dataset.id=m.id
+  b.innerHTML=`<span class="num">${pad(i)}</span><h3>${m.n}</h3><span class="tog" aria-hidden="true"></span><p>${m.d}</p>
+  <div class="ft"><div class="meta">${m.f}<i class="${m.st}">${m.st==='ok'?'Disponible':'En desarrollo'}</i></div><div class="pr" data-pr></div></div>`
+  b.onclick=()=>{if(m.lock)return;sel.has(m.id)?sel.delete(m.id):sel.add(m.id);render()};host.appendChild(b);m.i=i}
+M.forEach(m=>card(m,$('mods')));card(SANY,$('temp'));card(OPT,$('opt'))
+const pr=(old,now,tag)=>`<span class="was">${tag?`<em>${tag}</em>`:''}<s>${old?fmt(old):''}</s></span><b>${fmt(now)}</b><small>/mes</small>`
+$('steps').innerHTML=M.map(()=>'<i></i>').join('')
+$('dSep').textContent=fmt(SEP);$('dCombo').textContent=fmt(COMBO);$('dSave').textContent=fmt(SAVE)
+$('all').onclick=()=>{M.forEach(m=>sel.add(m.id));render()}
+let shown=0,raf,last=null
+function animate(to){cancelAnimationFrame(raf);const from=shown,t0=performance.now();shown=to
+  const step=t=>{const p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3),v=fmt(from+(to-from)*e);$('total').textContent=v;$('mtotal').textContent=v;if(p<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+function render(){
+  const combo=M.every(m=>sel.has(m.id)),sp=combo?SANY.pc:SANY.ps
+  document.body.classList.toggle('combo',combo)
+  if(combo!==last){M.forEach(m=>q(m.id).innerHTML=combo?pr(m.p,m.p*R,`−${PCT} %`):pr(0,m.p))
+    q('sany').innerHTML=combo?pr(SANY.ps,SANY.pc,'Combo'):pr(0,SANY.ps);q('ia').innerHTML=pr(0,OPT.p);last=combo}
+  document.querySelectorAll('.mod').forEach(b=>{const on=sel.has(b.dataset.id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})
+  let sub=0,now=0,lines='',n=0
+  const add=(m,p,note)=>{n++;lines+=`<div class="ln"><span class="n">${pad(m.i)}</span><span>${m.n}${note?`<small>${note}</small>`:''}</span><span class="v">${fmt(p)}</span></div>`}
+  M.forEach(m=>{if(sel.has(m.id)){sub+=m.p;if(m.st==='ok')now+=m.p;add(m,m.p,m.st==='dev'?'Se cobra desde su entrega':'')}})
+  let extra=0
+  if(sel.has('sany')){extra+=sp;add(SANY,sp,combo?`Precio con combo, antes ${fmt(SANY.ps)}`:'Solo meses con operación')}
+  if(sel.has('ia')){extra+=OPT.p;add(OPT,OPT.p,'')}
+  $('lines').innerHTML=lines;$('count').textContent=n+(n===1?' módulo':' módulos')
+  $('sub').textContent=fmt(sub+extra)
+  $('discRow').hidden=!combo;$('disc').textContent=`−${fmt(SAVE)} (${PCT} %)`
+  const total=sub-(combo?SAVE:0)+extra;animate(total)
+  $('year').textContent=`al mes · ${fmt(total*12)} al año`
+  const sv=SAVE+(sel.has('sany')?SANYD:0)
+  $('mlabel').textContent=combo?`Combo · ahorra ${fmt(sv)}`:'Valor mensual'
+  const miss=M.filter(m=>!sel.has(m.id))
+  $('nudge').classList.toggle('hot',combo)
+  if(combo)$('nudgeTxt').innerHTML=`<b>Combo completo activo.</b> Ahorra ${fmt(sv)} al mes, <b>${fmt(sv*12)} al año</b>. El descuento ya está aplicado en cada módulo.`
+  else{const diff=COMBO+extra-(sel.has('sany')?SANYD:0)-total
+    $('nudgeTxt').innerHTML=`Le ${miss.length===1?'falta 1 módulo':'faltan '+miss.length+' módulos'} para el combo. Por <b>${fmt(diff)} más al mes</b> tendría los ${M.length} módulos, con un descuento de ${fmt(sv)}.`}
+  $('steps').querySelectorAll('i').forEach((el,i)=>el.classList.toggle('f',i<M.length-miss.length))
+  const first=now*(combo?R:1)+(sel.has('sany')?sp:0)+(sel.has('ia')?OPT.p:0)
+  const dev=M.filter(m=>sel.has(m.id)&&m.st==='dev').length
+  $('first').innerHTML=dev?`<b>Primer mes: ${fmt(Math.round(first/10000)*10000)}.</b> Solo paga lo que ya funciona. ${dev>1?`Los ${dev} módulos en desarrollo se suman`:'El módulo en desarrollo se suma'} desde el mes en que se ${dev>1?'entreguen':'entregue'}${combo?', con el descuento aplicado':''}.`:`<b>Todo lo escogido ya funciona.</b> Se activa el día de la firma.`
+}
+render()
+const nav=$('nav'),ns=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',ns,{passive:true});ns()
+</script>
+</body>
+</html>
