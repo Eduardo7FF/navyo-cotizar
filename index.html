@@ -60,10 +60,10 @@ h2{font-size:clamp(34px,3.8vw,52px);line-height:.98}
 .mod.on .tog{background:var(--ink);border-color:var(--ink)}
 .mod.on .tog::after{transform:translateX(18px);background:#fff}
 .ft{grid-column:2/4;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:20px}
-.meta{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);line-height:1.9;white-space:nowrap}
-.meta i{font-style:normal;display:flex;align-items:center;gap:8px}
-.meta i::before{content:"";width:6px;height:6px;background:var(--mut)}
-.meta i.dev::before{background:none;box-shadow:inset 0 0 0 1px var(--mut)}
+.meta{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);line-height:1.6;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-start}
+.meta i{font-style:normal;display:inline-block;margin-top:6px;padding:3px 8px 2px;border:1px solid var(--line2);color:var(--mut);font-size:10.5px;letter-spacing:.12em;line-height:1.4}
+.meta i.ok{border-color:var(--ink);color:var(--ink)}
+.meta i.dev{border-style:dashed}
 .pr{text-align:right;white-space:nowrap;margin-left:auto}
 .pr .was{display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:13px;color:var(--dim);max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .4s}
 .pr b{font:800 30px/1 var(--disp)}
@@ -113,7 +113,12 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @media (min-width:1081px) and (max-height:920px){.sum{padding:22px 24px}.lines{gap:6px;padding:12px 0;font-size:13px}.tot strong{font-size:52px}.box{margin-top:12px;padding:12px 14px;font-size:12.5px}.b{height:46px;margin-top:10px}.sum-h{padding-bottom:12px}}
 @media (max-width:1280px){.hero .row{flex-direction:column;align-items:stretch;gap:28px}.deal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-footer{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:70px;padding:30px 24px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9a9a9a;border-top:1px solid #1a1a1a}
+footer{margin-top:70px;padding:30px 24px 34px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9a9a9a;border-top:1px solid #1a1a1a;text-align:center}
+footer .f1{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap}
+footer .flogo{display:flex;align-items:center;gap:8px;color:#f2f2f2;font-weight:600}
+footer a{color:#f2f2f2;text-decoration:none;border-bottom:1px solid #3a3a3a;transition:border-color .3s}footer a:hover{border-color:#fff}
+footer .f2{margin-top:14px;font-size:11px;letter-spacing:.06em;text-transform:none;color:#6f6f6f}
+#doc{display:none}
 
 .mbar{display:none}
 @media (max-width:1080px){
@@ -130,7 +135,39 @@ footer{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:70
   .mods,.incl{grid-template-columns:1fr}
   .deal{grid-template-columns:1fr 1fr}.deal div:last-child{grid-column:1/3;border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:16px}
   .sum{padding:22px}.blk{padding-top:56px}}
-@media print{.rv{opacity:1!important;transform:none!important}.nav,.mbar,.btns{display:none!important}.hero{min-height:0;padding-top:40px}.sum{position:static}.mod{break-inside:avoid}h1 span i,.hero .row{animation:none;transform:none;opacity:1}}
+@page{size:letter;margin:16mm 16mm 18mm}
+@media print{
+  body{background:#fff!important;color:#0a0a0a;padding:0!important;font-size:11pt}
+  body>*:not(#doc){display:none!important}
+  #doc{display:block;position:relative;color:#0a0a0a;font-family:Inter,system-ui,sans-serif}
+  .wm{position:fixed;left:50%;top:50%;width:140mm;height:140mm;transform:translate(-50%,-50%);opacity:.06;z-index:0}
+  .d-in{position:relative;z-index:1}
+  .d-top{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:6mm;border-bottom:1.5pt solid #0a0a0a}
+  .d-brand{display:flex;align-items:center;gap:10px;font:900 20pt/1 var(--disp);letter-spacing:.08em}
+  .d-brand svg{width:12mm;height:12mm}
+  .d-ref{text-align:right;font-size:8.5pt;line-height:1.6;color:#444}
+  .d-ref b{display:block;font-size:9.5pt;color:#0a0a0a;letter-spacing:.06em}
+  .d-h{font:800 26pt/1 var(--disp);text-transform:uppercase;margin:9mm 0 2mm}
+  .d-sub{margin:0 0 7mm;color:#444;font-size:10pt}
+  .d-t{width:100%;border-collapse:collapse;font-size:9.5pt}
+  .d-t th{text-align:left;font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:#555;border-bottom:1pt solid #0a0a0a;padding:0 6px 6px}
+  .d-t td{padding:7px 6px;border-bottom:.5pt solid #d6d6d6;vertical-align:top}
+  .d-t td small{display:block;color:#666;font-size:8pt;margin-top:2px}
+  .d-t .n{width:9mm;color:#777;font-weight:600}.d-t .r{text-align:right;white-space:nowrap}
+  .d-t .st{font-size:7.5pt;letter-spacing:.1em;text-transform:uppercase;color:#444;white-space:nowrap}
+  .d-t s{color:#888}
+  .d-sum{margin:6mm 0 0 auto;width:85mm;font-size:10pt;break-inside:avoid}
+  .d-note{break-inside:avoid}
+  .d-sum div{display:flex;justify-content:space-between;padding:4px 0}
+  .d-sum .tt{border-top:1.5pt solid #0a0a0a;margin-top:4px;padding-top:8px;font-weight:700}
+  .d-sum .tt span:last-child{font:900 20pt/1 var(--disp)}
+  .d-note{margin-top:7mm;padding:4mm 5mm;border:.75pt solid #0a0a0a;font-size:9pt;line-height:1.55}
+  .d-inc{margin-top:7mm;break-inside:avoid}
+  .d-inc h3{font:800 13pt/1 var(--disp);text-transform:uppercase;margin:0 0 3mm}
+  .d-inc ol{margin:0;padding-left:5mm;columns:2;column-gap:10mm;font-size:9pt;line-height:1.6}
+  .d-law{margin-top:6mm;font-size:8pt;color:#555;line-height:1.5}
+  .d-foot{margin-top:10mm;padding-top:4mm;border-top:.5pt solid #bbb;display:flex;justify-content:space-between;font-size:8pt;color:#555}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}h1 span i{transform:none}.hero .row{opacity:1}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -170,7 +207,7 @@ footer{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:70
     <p class="law" id="law"></p>
     <div class="btns">
       <button class="b" id="all">Activar combo completo</button>
-      <button class="b ghost" onclick="print()">Descargar en PDF</button>
+      <button class="b ghost">Descargar en PDF</button>
     </div>
   </aside>
 </div></div>
@@ -187,7 +224,13 @@ footer{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:70
 </section></section>
 
 <div class="mbar"><div><span class="lbl" id="mlabel">Valor mensual</span><strong id="mtotal">$0</strong></div><a href="#resumen">Ver resumen</a></div>
-<footer><span style="display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#f2f2f2"/><path d="M17 52V15l17 23L50 13" fill="none" stroke="#0a0a0a" stroke-width="8"/></svg>NAVYO</span><span>Buenaventura, Colombia</span><span>Valores mensuales en pesos colombianos</span><span>Vigencia de 30 días</span></footer>
+<footer>
+  <div class="f1"><span class="flogo"><svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#f2f2f2"/><path d="M17 52V15l17 23L50 13" fill="none" stroke="#0a0a0a" stroke-width="8"/></svg>NAVYO</span><a href="https://navyo.dev" target="_blank" rel="noopener">navyo.dev</a><span>Buenaventura, Colombia</span><span>Valores mensuales en pesos colombianos · Vigencia de 30 días</span></div>
+  <div class="f2">© <span class="yr"></span> NAVYO. Todos los derechos reservados. NAVYO y su logotipo son marcas de su titular.</div>
+</footer>
+
+<!-- Documento para PDF: solo se ve al imprimir -->
+<div id="doc" aria-hidden="true"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
 <script>
@@ -257,6 +300,29 @@ function render(){
 }
 $('law').textContent=`Valores ${YEAR}. Se ajustan cada año según el incremento del salario mínimo legal (SMMLV ${YEAR}: ${fmt(SMMLV[YEAR])}).`
 render()
+// Documento PDF con los módulos elegidos
+const NSVG=(bg,fg)=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="${bg}"/><path d="M17 52V15l17 23L50 13" fill="none" stroke="${fg}" stroke-width="8"/></svg>`
+function buildDoc(){
+  const combo=M.every(m=>sel.has(m.id)),sp=combo?SANY.pc:SANY.ps,rows=[],today=new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})
+  let total=0
+  const row=(m,st,old,now,note)=>{total+=now;rows.push(`<tr><td class="n">${pad(m.i)}</td><td>${m.n}<small>${note||m.d}</small></td><td class="st">${st}</td><td class="r">${old?`<s>${fmt(old)}</s><br>`:''}${fmt(now)}</td></tr>`)}
+  M.forEach(m=>{if(sel.has(m.id))row(m,m.st==='ok'?'Disponible':'En desarrollo',combo?m.p:0,combo?m.d10:m.p,m.st==='dev'?m.d+' Se factura a partir de su entrega.':'')})
+  if(sel.has('sany'))row(SANY,'Temporal',combo?SANY.ps:0,sp,SANY.d+' Se factura solo los meses con operación.')
+  if(sel.has('ia'))row(OPT,'Opcional',0,OPT.p)
+  const sub=M.filter(m=>sel.has(m.id)).reduce((a,m)=>a+m.p,0)+(sel.has('sany')?sp:0)+(sel.has('ia')?OPT.p:0)
+  $('doc').innerHTML=`<div class="wm"><svg viewBox="0 0 64 64"><path d="M17 52V15l17 23L50 13" fill="none" stroke="#0a0a0a" stroke-width="8"/></svg></div><div class="d-in">
+   <div class="d-top"><div class="d-brand">${NSVG('#0a0a0a','#ffffff')}NAVYO</div><div class="d-ref"><b>COTIZACIÓN NVO-COT-001-${YEAR}</b>Fecha: ${today}<br>Vigencia: 30 días<br>navyo.dev</div></div>
+   <h1 class="d-h">Propuesta de suscripción</h1>
+   <p class="d-sub">Detalle de los módulos seleccionados y su valor mensual en pesos colombianos.</p>
+   <table class="d-t"><thead><tr><th>No.</th><th>Módulo</th><th>Estado</th><th class="r">Valor mensual</th></tr></thead><tbody>${rows.join('')}</tbody></table>
+   <div class="d-sum"><div><span>Subtotal</span><span>${fmt(sub)}</span></div>${sub-total>0?`<div><span>Descuento combo completo (${PCT} %)</span><span>−${fmt(sub-total)}</span></div>`:''}<div class="tt"><span>Valor mensual</span><span>${fmt(total)}</span></div></div>
+   <div class="d-note">${$('first').innerHTML}</div>
+   <div class="d-inc"><h3>Incluido en la suscripción</h3><ol>${[...document.querySelectorAll('.incl b')].map(b=>`<li><b>${b.textContent}.</b> ${b.nextSibling.textContent}</li>`).join('')}</ol></div>
+   <p class="d-law">${$('law').textContent}</p>
+   <div class="d-foot"><span>© ${new Date().getFullYear()} NAVYO. Todos los derechos reservados.</span><span>navyo.dev · Buenaventura, Colombia</span></div></div>`}
+addEventListener('beforeprint',buildDoc)
+document.querySelector('.b.ghost').onclick=()=>{buildDoc();print()}
+document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())
 // Aparición suave al bajar
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'})
 document.querySelectorAll('.blk-h,.incl > div').forEach(el=>{el.classList.add('rv');io.observe(el)})
