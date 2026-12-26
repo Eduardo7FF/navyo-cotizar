@@ -116,6 +116,7 @@ h2{font-size:clamp(34px,3.8vw,52px);line-height:.98}
 .b:hover{background:transparent;color:#fff}
 .b.ghost{background:transparent;color:#fff}
 .b.ghost:hover{background:#fff;color:#000}
+.b.wa{gap:10px}
 .btns{margin-top:6px}
 .law{margin:16px 0 0;font-size:11.5px;line-height:1.5;color:var(--dim)}
 
@@ -218,8 +219,9 @@ footer .f2{margin-top:14px;font-size:11px;letter-spacing:.06em;text-transform:no
     <div class="box" id="first"></div>
     <p class="law" id="law"></p>
     <div class="btns">
-      <button class="b" id="all">Activar combo completo</button>
-      <button class="b ghost">Descargar en PDF</button>
+      <a class="b wa" id="accept" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>Aceptar propuesta</a>
+      <button class="b ghost" id="all">Activar combo completo</button>
+      <button class="b ghost" id="pdf">Descargar en PDF</button>
     </div>
   </aside>
 </div></div>
@@ -305,12 +307,24 @@ function render(){
   if(combo)$('nudgeTxt').innerHTML=`<b>Combo completo activo.</b> Ahorro de ${fmt(sv)} al mes, equivalente a <b>${fmt(sv*12)} al año</b>. El descuento se refleja en cada módulo.`
   else{const diff=COMBO+extra-(sel.has('sany')?SANYD:0)-total
     $('nudgeTxt').innerHTML=diff<=0?`Para completar el combo ${miss.length===1?'falta 1 módulo':'faltan '+miss.length+' módulos'}. Con el combo completo su inversión sería <b>${fmt(-diff)} menor al mes</b> e incluiría los ${M.length} módulos.`:`Para completar el combo ${miss.length===1?'falta 1 módulo':'faltan '+miss.length+' módulos'}. Con una inversión adicional de <b>${fmt(diff)} al mes</b> accede a los ${M.length} módulos y a un descuento mensual de ${fmt(sv)}.`}
+  $('all').hidden=combo
   $('steps').querySelectorAll('i').forEach((el,i)=>el.classList.toggle('f',i<M.length-miss.length))
   const first=now+(sel.has('sany')?sp:0)+(sel.has('ia')?OPT.p:0)
   const dev=M.filter(m=>sel.has(m.id)&&m.st==='dev').length
   $('first').innerHTML=dev?`<b>Primer mes: ${fmt(first)}.</b> Solo se facturan los módulos disponibles. ${dev>1?`Los ${dev} módulos en desarrollo se facturan`:'El módulo en desarrollo se factura'} a partir de su entrega${combo?', con el descuento aplicado':''}.`:`<b>Todos los módulos seleccionados están disponibles.</b> Se activan a la firma del contrato.`
 }
 $('law').textContent=`Valores ${YEAR}. Se ajustan cada año según el incremento del salario mínimo legal (SMMLV ${YEAR}: ${fmt(SMMLV[YEAR])}).`
+// Aceptar propuesta por WhatsApp con el plan elegido
+const WA='573125311322'
+$('accept').addEventListener('click',()=>{
+  const combo=M.every(m=>sel.has(m.id)),sp=combo?SANY.pc:SANY.ps,L=[]
+  let tot=0
+  M.forEach(m=>{if(sel.has(m.id)){const v=combo?m.d10:m.p;tot+=v;L.push(`${pad(m.i)}. ${m.n}: ${fmt(v)}${m.st==='dev'?' (desde su entrega)':''}`)}})
+  if(sel.has('sany')){tot+=sp;L.push(`${pad(SANY.i)}. ${SANY.n} (meses con operación): ${fmt(sp)}`)}
+  if(sel.has('ia')){tot+=OPT.p;L.push(`${pad(OPT.i)}. ${OPT.n}: ${fmt(OPT.p)}`)}
+  const msg=`Buen día. Acepto la propuesta de la cotización NVO-COT-001-${YEAR} de NAVYO con el siguiente plan:\n\n${L.join('\n')}\n\n${combo?`Combo completo con descuento del ${PCT} %.\n`:''}Valor mensual: ${fmt(tot)}\n${$('first').textContent}\n\nQuedo atento a los siguientes pasos para la firma del contrato.`
+  $('accept').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`
+})
 render()
 // Documento PDF con los módulos elegidos
 const NSVG=(bg,fg)=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="${bg}"/><path d="M17 52V15l17 23L50 13" fill="none" stroke="${fg}" stroke-width="8"/></svg>`
@@ -337,7 +351,7 @@ const TITLE=document.title,PDFNAME=`NAVYO - Cotización NVO-COT-001-${YEAR}`
 const prep=()=>{buildDoc();document.title=PDFNAME}
 addEventListener('beforeprint',prep)
 addEventListener('afterprint',()=>{document.title=TITLE})
-document.querySelector('.b.ghost').onclick=()=>{prep();print()}
+document.querySelector('#pdf').onclick=()=>{prep();print()}
 document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())
 // Aparición suave al bajar
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'})
