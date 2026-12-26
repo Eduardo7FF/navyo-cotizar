@@ -323,11 +323,13 @@ function waLink(){
   M.forEach(m=>{if(sel.has(m.id)){const v=combo?m.d10:m.p;tot+=v;L.push(`${pad(m.i)}. ${m.n}: ${fmt(v)}${m.st==='dev'?' (desde su entrega)':''}`)}})
   if(sel.has('sany')){tot+=sp;L.push(`${pad(SANY.i)}. ${SANY.n} (meses con operación): ${fmt(sp)}`)}
   if(sel.has('ia')){tot+=OPT.p;L.push(`${pad(OPT.i)}. ${OPT.n}: ${fmt(OPT.p)}`)}
-  const msg=`Buen día. Acepto la propuesta de la cotización NVO-COT-001-${YEAR} de NAVYO con el siguiente plan:\n\n${L.join('\n')}\n\n${combo?`Combo completo con descuento del ${PCT} %.\n`:''}Valor mensual: ${fmt(tot)}\n${$('first').textContent}\n\nQuedo atento a los siguientes pasos para la firma del contrato.`
+  const h=new Date().getHours(),saludo=h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches'
+  const msg=`${saludo}. Acepto la propuesta de la cotización NVO-COT-001-${YEAR} de NAVYO con el siguiente plan:\n\n${L.join('\n')}\n\n${combo?`Combo completo con descuento del ${PCT} %.\n`:''}Valor mensual: ${fmt(tot)}\n${$('first').textContent}\n\nQuedo atento a los siguientes pasos para la firma del contrato.`
   $('accept').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`
 }
 render()
 waLink()
+$('accept').addEventListener('pointerdown',waLink)
 // Documento PDF con los módulos elegidos
 const NSVG=(bg,fg)=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="${bg}"/><path d="M17 52V15l17 23L50 13" fill="none" stroke="${fg}" stroke-width="8"/></svg>`
 function buildDoc(){
