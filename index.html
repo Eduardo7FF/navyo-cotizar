@@ -332,8 +332,12 @@ function buildDoc(){
    <div class="d-inc"><h3>Incluido en la suscripción</h3><ol>${[...document.querySelectorAll('.incl b')].map(b=>`<li><b>${b.textContent}.</b> ${b.nextSibling.textContent}</li>`).join('')}</ol></div>
    <p class="d-law">${$('law').textContent}</p>
    <div class="d-foot"><span>© ${new Date().getFullYear()} NAVYO. Todos los derechos reservados.</span><span>navyo.dev · Buenaventura, Colombia</span></div></div>`}
-addEventListener('beforeprint',buildDoc)
-document.querySelector('.b.ghost').onclick=()=>{buildDoc();print()}
+// Nombre del archivo al guardar el PDF
+const TITLE=document.title,PDFNAME=`NAVYO - Cotización NVO-COT-001-${YEAR}`
+const prep=()=>{buildDoc();document.title=PDFNAME}
+addEventListener('beforeprint',prep)
+addEventListener('afterprint',()=>{document.title=TITLE})
+document.querySelector('.b.ghost').onclick=()=>{prep();print()}
 document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())
 // Aparición suave al bajar
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'})
