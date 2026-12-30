@@ -250,13 +250,13 @@ footer .f2{margin-top:14px;font-size:11px;letter-spacing:.06em;text-transform:no
 <script>
 const M=[
  {id:'base',n:'Plataforma base',p:1000000,lock:true,st:'ok',f:'Obligatoria',d:'Usuarios y roles, trabajadores, clientes, tablero, notificaciones e historial de todo el sistema.'},
- {id:'cont',n:'Contenedores y carga suelta',p:3500000,st:'ok',f:'El más usado',d:'Inspección con registro fotográfico ordenado, lectura de BL, factura y lista de empaque con IA, y acta en Excel automática.'},
- {id:'desp',n:'Despacho Colombina',p:450000,st:'ok',f:'15 a 30+ al mes',d:'Llegada del vehículo con placas y conductor, cargue, tarja y sellos en CIAMSA. Registro en Word y PDF.'},
- {id:'ponal',n:'Ponal Colombina',p:500000,st:'ok',f:'Muy frecuente',d:'Apertura, desembalaje, inspección del policía por referencia y cierre. Observación automática y registro en Word y PDF.'},
- {id:'portal',n:'Portal de clientes',p:400000,st:'dev',f:'Uso diario',d:'Cada cliente consulta el estado de sus inspecciones y descarga su acta y registro. Menos llamadas a la oficina.'},
- {id:'dian',n:'DIAN',p:300000,st:'ok',f:'Varias al mes',d:'Funcionarios, zona y horarios, fotos de inicio, inspección y cierre, con informe en Word y PDF.'},
- {id:'prot',n:'Descargue de protela',p:200000,st:'dev',f:'Ocasional',d:'Control del descargue en terminal con registro fotográfico por etapa e informe.'},
- {id:'rec',n:'Recursos operativos',p:200000,st:'ok',f:'Uso interno',d:'Entregas de dotación por trabajador, chalecos numerados y precintos con número y foto.'}
+ {id:'cont',n:'Contenedores y carga suelta',p:2670000,st:'ok',f:'El más usado',d:'Inspección con registro fotográfico ordenado, lectura de BL, factura y lista de empaque con IA, y acta en Excel automática.'},
+ {id:'desp',n:'Despacho Colombina',p:340000,st:'ok',f:'15 a 30+ al mes',d:'Llegada del vehículo con placas y conductor, cargue, tarja y sellos en CIAMSA. Registro en Word y PDF.'},
+ {id:'ponal',n:'Ponal Colombina',p:380000,st:'ok',f:'Muy frecuente',d:'Apertura, desembalaje, inspección del policía por referencia y cierre. Observación automática y registro en Word y PDF.'},
+ {id:'portal',n:'Portal de clientes',p:300000,st:'dev',f:'Uso diario',d:'Cada cliente consulta el estado de sus inspecciones y descarga su acta y registro. Menos llamadas a la oficina.'},
+ {id:'dian',n:'DIAN',p:230000,st:'ok',f:'Varias al mes',d:'Funcionarios, zona y horarios, fotos de inicio, inspección y cierre, con informe en Word y PDF.'},
+ {id:'prot',n:'Descargue de protela',p:150000,st:'dev',f:'Ocasional',d:'Control del descargue en terminal con registro fotográfico por etapa e informe.'},
+ {id:'rec',n:'Recursos operativos',p:150000,st:'ok',f:'Uso interno',d:'Entregas de dotación por trabajador, chalecos numerados y precintos con número y foto.'}
 ]
 const SANY={id:'sany',n:'SANY',pc:1300000,ps:1500000,st:'ok',f:'Temporal',d:'Inspección por pedido y paquetes, tabla documental leída con IA y acta con comparación de cantidades.'}
 const OPT={id:'ia',n:'Inteligencia (asistente)',p:250000,st:'ok',f:'Opcional',d:'Asistente para consultas del día a día, resúmenes y análisis de la operación.'}
@@ -265,6 +265,8 @@ const SMMLV={2027:1927746}
 const BASE=2027,YEAR=Math.max(...Object.keys(SMMLV).map(Number).filter(y=>y<=new Date().getFullYear()),BASE)
 const IDX=SMMLV[YEAR]/SMMLV[BASE],adj=v=>Math.round(v*IDX/10000)*10000,DESC=0.10
 M.forEach(m=>{m.p=adj(m.p);m.d10=Math.round(m.p*(1-DESC)/1000)*1000});SANY.pc=adj(SANY.pc);SANY.ps=adj(SANY.ps);OPT.p=adj(OPT.p)
+/* El combo completo cierra en una cifra redonda: el ajuste del redondeo va en Contenedores. */
+M[1].d10+=adj(4700000)-M.reduce((a,m)=>a+m.d10,0)
 const SEP=M.reduce((a,m)=>a+m.p,0),COMBO=M.reduce((a,m)=>a+m.d10,0),SAVE=SEP-COMBO,PCT=Math.round(DESC*100),SANYD=SANY.ps-SANY.pc
 const sel=new Set(['base']),$=id=>document.getElementById(id)
 const fmt=v=>'$'+Math.round(v).toLocaleString('es-CO')
